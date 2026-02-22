@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Women Safety App</title>
+    
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <aside class="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon" aria-hidden="true">🛡️</span>
+                    <h1>SafeHub</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active"><a href="index.html" class="nav-link"><span class="nav-icon" aria-hidden="true">📊</span><span class="nav-text">Dashboard</span></a></li>
+                    <li class="nav-item"><a href="map.html" class="nav-link"><span class="nav-icon" aria-hidden="true">🗺️</span><span class="nav-text">Safe Route</span></a></li>
+                    <li class="nav-item"><a href="sos.html" class="nav-link"><span class="nav-icon" aria-hidden="true">🚨</span><span class="nav-text">SOS Alert</span></a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link"><span class="nav-icon" aria-hidden="true">👥</span><span class="nav-text">Community</span></a></li>
+                    <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon" aria-hidden="true">👤</span><span class="nav-text">Profile</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link"><span class="nav-icon" aria-hidden="true">⚙️</span><span class="nav-text">Settings</span></a>
+            </div>
+        </aside>
+        
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <div class="main-wrapper">
+            
+            <!-- TOP NAVBAR -->
+            <header class="navbar">
+                <div class="navbar-content">
+                    <!-- Left side (Page title/breadcrumb - optional) -->
+                    <div class="navbar-left">
+                        <h2 class="page-title">Dashboard</h2>
+                    </div>
+                    
+                    <!-- Right side (Icons and Profile) -->
+                    <div class="navbar-right">
+                        <!-- Notifications Icon with Dropdown -->
+                        <div class="notification-wrapper">
+                            <button class="icon-btn notification-btn" id="notificationBtn" type="button" aria-label="View notifications" aria-expanded="false" aria-haspopup="true" title="Notifications">
+                                <span class="icon">🔔</span>
+                                <span class="notification-badge">3</span>
+                            </button>
+                            
+                            <!-- Notification Dropdown -->
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="dropdown-header">
+                                    <h4>Notifications</h4>
+                                    <button class="close-btn" type="button" aria-label="Close notifications">✕</button>
+                                </div>
+                                <div class="notification-list">
+                                    <div class="notification-empty" aria-label="No notifications" style="display: none;">
+                                        <div class="empty-state">
+                                            <div class="empty-state-icon">🔔</div>
+                                            <h3>No new notifications</h3>
+                                            <p>You're all caught up!</p>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item unread">
+                                        <span class="notification-icon">⚠️</span>
+                                        <div class="notification-content">
+                                            <p class="notification-title">Safety Alert</p>
+                                            <p class="notification-message">High crime area detected near your location</p>
+                                            <small class="notification-time">2 minutes ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item unread">
+                                        <span class="notification-icon">👥</span>
+                                        <div class="notification-content">
+                                            <p class="notification-title">Community Update</p>
+                                            <p class="notification-message">New safe route posted in your area</p>
+                                            <small class="notification-time">1 hour ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item">
+                                        <span class="notification-icon">✓</span>
+                                        <div class="notification-content">
+                                            <p class="notification-title">Profile Verified</p>
+                                            <p class="notification-message">Your identity has been successfully verified</p>
+                                            <small class="notification-time">5 hours ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="dropdown-footer" type="button">View All Notifications</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Profile Avatar with Dropdown -->
+                        <div class="profile-wrapper">
+                            <button class="profile-avatar" id="profileBtn" type="button" aria-label="Profile menu" aria-expanded="false" aria-haspopup="true" title="Profile Menu">
+                                <img src="https://via.placeholder.com/40/0B1F3A/FFFFFF?text=U" alt="User Avatar">
+                            </button>
+                            
+                            <!-- Profile Dropdown Menu -->
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="profile-header">
+                                    <img src="https://via.placeholder.com/60/0B1F3A/FFFFFF?text=User" alt="User Avatar">
+                                    <div class="profile-info">
+                                        <p class="profile-name">Sarah Anderson</p>
+                                        <p class="profile-email">sarah.anderson@email.com</p>
+                                    </div>
+                                </div>
+                                <div class="profile-menu">
+                                    <a href="profile.html" class="profile-menu-item">
+                                        <span>👤</span> My Profile
+                                    </a>
+                                    <a href="#" class="profile-menu-item">
+                                        <span>⚙️</span> Settings
+                                    </a>
+                                    <a href="#" class="profile-menu-item">
+                                        <span>📋</span> Activity
+                                    </a>
+                                    <a href="#" class="profile-menu-item">
+                                        <span>🔒</span> Privacy & Security
+                                    </a>
+                                </div>
+                                <div class="profile-footer">
+                                    <button class="logout-btn" type="button">Sign Out</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- MAIN CONTENT -->
+            <main class="content">
+                <!-- Dashboard Page Content -->
+                <section class="dashboard-content">
+                    
+                    <!-- ==================== MAP PREVIEW SECTION ==================== -->
+                    <div class="map-preview-container">
+                        <div class="map-preview">
+                            <div class="map-placeholder">
+                                <span class="map-icon">🗺️</span>
+                                <p>Interactive Map Preview</p>
+                                <small>Your safe routes and nearby resources</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Action Button -->
+                        <a href="map.html" class="find-route-btn" id="findRouteBtn">
+                            <span class="btn-icon">🛣️</span>
+                            <div class="btn-content">
+                                <span class="btn-title">Find Safe Route</span>
+                                <span class="btn-subtitle">Plan your journey safely</span>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- ==================== CARDS SECTION ==================== -->
+                    <div class="dashboard-grid">
+                        
+                        <!-- Emergency Contacts Card -->
+                        <div class="dashboard-card emergency-card">
+                            <div class="card-header">
+                                <h3>🚨 Emergency Contacts</h3>
+                                <button class="card-action-btn" type="button" aria-label="Manage contacts" title="Manage Contacts">⋯</button>
+                            </div>
+                            <div class="card-content">
+                                <div class="contact-item">
+                                    <span class="contact-icon">👮‍♀️</span>
+                                    <div class="contact-info">
+                                        <p class="contact-name">Emergency Police</p>
+                                        <p class="contact-number">100</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">🏥</span>
+                                    <div class="contact-info">
+                                        <p class="contact-name">Ambulance Service</p>
+                                        <p class="contact-number">102</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <span class="contact-icon">💬</span>
+                                    <div class="contact-info">
+                                        <p class="contact-name">Women Helpline</p>
+                                        <p class="contact-number">1091</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="profile.html" class="card-action-primary">View All Contacts</a>
+                        </div>
+                        
+                        <!-- Community Shortcut Card -->
+                        <div class="dashboard-card community-card">
+                            <div class="card-header">
+                                <h3>👥 Community</h3>
+                                <button class="card-action-btn" type="button" aria-label="More options" title="More Options">⋯</button>
+                            </div>
+                            <div class="card-content">
+                                <div class="community-stat">
+                                    <p class="stat-number">1,240</p>
+                                    <p class="stat-label">Active Members</p>
+                                </div>
+                                <div class="community-stat">
+                                    <p class="stat-number">89</p>
+                                    <p class="stat-label">Safe Routes Shared</p>
+                                </div>
+                                <div class="community-stat">
+                                    <p class="stat-number">34</p>
+                                    <p class="stat-label">Resources Listed</p>
+                                </div>
+                            </div>
+                            <a href="community.html" class="card-action-primary">Join Community</a>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- ==================== FLOATING SOS BUTTON ==================== -->
+    <a href="sos.html" class="floating-sos-btn" id="sosBtn" aria-label="Emergency SOS - Tap for help" title="Emergency SOS">
+        <span class="sos-text">SOS</span>
+    </a>
+    
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Safety - Women Safety App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <aside class="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>SafeHub</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                    <li class="nav-item"><a href="map.html" class="nav-link"><span class="nav-icon">🗺️</span><span class="nav-text">Safe Route</span></a></li>
+                    <li class="nav-item"><a href="sos.html" class="nav-link"><span class="nav-icon">🚨</span><span class="nav-text">SOS Alert</span></a></li>
+                    <li class="nav-item active"><a href="community.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Community</span></a></li>
+                    <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Profile</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Settings</span></a>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <div class="main-wrapper">
+            <header class="navbar">
+                <div class="navbar-content">
+                    <div class="navbar-left">
+                        <h2 class="page-title">Community</h2>
+                    </div>
+                    <div class="navbar-right">
+                        <div class="notification-wrapper">
+                            <button class="icon-btn notification-btn" id="notificationBtn" type="button" aria-label="View notifications" aria-expanded="false" aria-haspopup="true" title="Notifications">
+                                <span class="icon">🔔</span>
+                                <span class="notification-badge">3</span>
+                            </button>
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="dropdown-header">
+                                    <h4>Notifications</h4>
+                                    <button class="close-btn" type="button">✕</button>
+                                </div>
+                                <div class="notification-list">
+                                    <div class="notification-item unread">
+                                        <span class="notification-icon">⚠️</span>
+                                        <div class="notification-content">
+                                            <p class="notification-title">Safety Alert</p>
+                                            <p class="notification-message">High crime area detected near your location</p>
+                                            <small class="notification-time">2 minutes ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="dropdown-footer" type="button">View All Notifications</button>
+                            </div>
+                        </div>
+                        <div class="profile-wrapper">
+                            <button class="profile-avatar" id="profileBtn" type="button" aria-label="Profile menu" aria-expanded="false" aria-haspopup="true" title="Profile Menu">
+                                <img src="https://via.placeholder.com/40/0B1F3A/FFFFFF?text=U" alt="User Avatar">
+                            </button>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="profile-header">
+                                    <img src="https://via.placeholder.com/60/0B1F3A/FFFFFF?text=User" alt="User Avatar">
+                                    <div class="profile-info">
+                                        <p class="profile-name">Sarah Anderson</p>
+                                        <p class="profile-email">sarah.anderson@email.com</p>
+                                    </div>
+                                </div>
+                                <div class="profile-menu">
+                                    <a href="profile.html" class="profile-menu-item"><span>👤</span> My Profile</a>
+                                    <a href="#" class="profile-menu-item"><span>⚙️</span> Settings</a>
+                                    <a href="#" class="profile-menu-item"><span>🔒</span> Privacy & Security</a>
+                                </div>
+                                <div class="profile-footer">
+                                    <button class="logout-btn" type="button">Sign Out</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <section id="community-content" class="community-content">
+                    <div class="community-container">
+                        
+                        <!-- Community Header -->
+                        <div class="community-header">
+                            <div class="community-header-content">
+                                <h1>Community Safety Feed</h1>
+                                <p>Share incidents and learn from others to stay safe</p>
+                            </div>
+                            <button class="report-incident-btn" id="reportIncidentBtn">
+                                <span>📋</span>
+                                <span>Report Incident</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Incident Feed -->
+                        <div class="incident-feed">
+                            <!-- Empty state: add class "show" to community-empty and hide incident-feed cards to display -->
+                            <div class="community-empty" aria-label="Empty feed" style="display: none;">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">📋</div>
+                                    <h3>No incidents in your area</h3>
+                                    <p>Be the first to report and help keep your community safe.</p>
+                                    <button type="button" class="report-incident-btn empty-state-cta" id="reportIncidentBtnEmpty">Report Incident</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Incident Card 1 -->
+                            <div class="incident-card">
+                                <div class="incident-header">
+                                    <div class="incident-user">
+                                        <img src="https://via.placeholder.com/40/667eea/FFFFFF?text=A" alt="User" class="user-avatar">
+                                        <div class="user-info">
+                                            <p class="user-name">
+                                                Alex Johnson
+                                                <span class="verified-badge" title="Verified User">✓</span>
+                                            </p>
+                                            <p class="incident-time">2 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="incident-category danger">Theft</div>
+                                </div>
+                                
+                                <div class="incident-content">
+                                    <h3>Phone stolen at Central Station</h3>
+                                    <p>Pickpocket activity reported near entrance. Be careful with belongings during peak hours.</p>
+                                    <div class="incident-meta">
+                                        <span class="location-tag">📍 Central Station, NYC</span>
+                                        <span class="incident-date">Feb 22, 3:45 PM</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="incident-footer">
+                                    <div class="incident-stats">
+                                        <span class="stat">👁️ 234 views</span>
+                                        <span class="stat">💬 12 comments</span>
+                                    </div>
+                                    <div class="user-points">
+                                        <span class="points-icon">⭐</span>
+                                        <span class="points-value">+45 pts</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Incident Card 2 -->
+                            <div class="incident-card">
+                                <div class="incident-header">
+                                    <div class="incident-user">
+                                        <img src="https://via.placeholder.com/40/764ba2/FFFFFF?text=S" alt="User" class="user-avatar">
+                                        <div class="user-info">
+                                            <p class="user-name">
+                                                Sarah Williams
+                                                <span class="verified-badge" title="Verified User">✓</span>
+                                            </p>
+                                            <p class="incident-time">4 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="incident-category warning">Light Problem</div>
+                                </div>
+                                
+                                <div class="incident-content">
+                                    <h3>Street lights not working on 5th Avenue</h3>
+                                    <p>Multiple lights are malfunctioning between Main and Park Street. Reported to city maintenance.</p>
+                                    <div class="incident-meta">
+                                        <span class="location-tag">📍 5th Avenue, NYC</span>
+                                        <span class="incident-date">Feb 22, 1:20 PM</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="incident-footer">
+                                    <div class="incident-stats">
+                                        <span class="stat">👁️ 156 views</span>
+                                        <span class="stat">💬 8 comments</span>
+                                    </div>
+                                    <div class="user-points">
+                                        <span class="points-icon">⭐</span>
+                                        <span class="points-value">+30 pts</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Incident Card 3 -->
+                            <div class="incident-card">
+                                <div class="incident-header">
+                                    <div class="incident-user">
+                                        <img src="https://via.placeholder.com/40/10b981/FFFFFF?text=J" alt="User" class="user-avatar">
+                                        <div class="user-info">
+                                            <p class="user-name">Jessica Martinez</p>
+                                            <p class="incident-time">6 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="incident-category success">Safe Route</div>
+                                </div>
+                                
+                                <div class="incident-content">
+                                    <h3>New safe walking route mapped</h3>
+                                    <p>Well-lit alternative route to downtown with good pedestrian traffic and police presence.</p>
+                                    <div class="incident-meta">
+                                        <span class="location-tag">📍 Downtown District</span>
+                                        <span class="incident-date">Feb 22, 11:00 AM</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="incident-footer">
+                                    <div class="incident-stats">
+                                        <span class="stat">👁️ 89 views</span>
+                                        <span class="stat">💬 5 comments</span>
+                                    </div>
+                                    <div class="user-points">
+                                        <span class="points-icon">⭐</span>
+                                        <span class="points-value">+20 pts</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Report Incident Modal -->
+                    <div class="modal-overlay" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" style="display: none;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2 id="reportModalTitle">Report an Incident</h2>
+                                <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+                            </div>
+                            
+                            <form class="report-form" id="reportForm">
+                                <!-- Category Selection -->
+                                <div class="form-group">
+                                    <label for="incidentCategory">Category</label>
+                                    <select id="incidentCategory" required>
+                                        <option value="">Select a category</option>
+                                        <option value="theft">Theft</option>
+                                        <option value="harassment">Harassment</option>
+                                        <option value="accident">Accident</option>
+                                        <option value="light-problem">Light Problem</option>
+                                        <option value="suspicious-activity">Suspicious Activity</option>
+                                        <option value="safe-route">Safe Route</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Title Input -->
+                                <div class="form-group">
+                                    <label for="incidentTitle">Title</label>
+                                    <input type="text" id="incidentTitle" placeholder="Brief title of the incident" required>
+                                </div>
+                                
+                                <!-- Description Textarea -->
+                                <div class="form-group">
+                                    <label for="incidentDescription">Description</label>
+                                    <textarea id="incidentDescription" placeholder="Provide details about the incident..." rows="5" required></textarea>
+                                </div>
+                                
+                                <!-- Location Tag -->
+                                <div class="form-group">
+                                    <label for="incidentLocation">Location</label>
+                                    <div class="location-input-wrapper">
+                                        <span class="location-icon">📍</span>
+                                        <input type="text" id="incidentLocation" placeholder="Enter location (auto-detection available)" required>
+                                        <button type="button" class="use-current-location-btn" id="useCurrentLocationBtn">Use Current</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- File Upload -->
+                                <div class="form-group">
+                                    <label for="incidentMedia">Photo/Video (Optional)</label>
+                                    <div class="file-upload-area" id="fileUploadArea">
+                                        <span class="upload-icon">📸</span>
+                                        <p>Click to upload or drag and drop</p>
+                                        <small>PNG, JPG, MP4 up to 10MB</small>
+                                        <input type="file" id="incidentMedia" accept="image/*,video/*" style="display: none;">
+                                    </div>
+                                </div>
+                                
+                                <!-- Form Actions -->
+                                <div class="form-actions">
+                                    <button type="button" class="btn-cancel" id="formCancelBtn">Cancel</button>
+                                    <button type="submit" class="btn-submit">Submit Report</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- ==================== FLOATING SOS BUTTON ==================== -->
+    <a href="sos.html" class="floating-sos-btn" id="sosBtn" title="Emergency SOS">
+        <span class="sos-text">SOS</span>
+    </a>
+    
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>

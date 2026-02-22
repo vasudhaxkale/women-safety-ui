@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Route Map - Women Safety App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <aside class="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>SafeHub</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                    <li class="nav-item active"><a href="map.html" class="nav-link"><span class="nav-icon">🗺️</span><span class="nav-text">Safe Route</span></a></li>
+                    <li class="nav-item"><a href="sos.html" class="nav-link"><span class="nav-icon">🚨</span><span class="nav-text">SOS Alert</span></a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Community</span></a></li>
+                    <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Profile</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Settings</span></a>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <div class="main-wrapper">
+            <header class="navbar">
+                <div class="navbar-content">
+                    <div class="navbar-left">
+                        <h2 class="page-title">Safe Route Map</h2>
+                    </div>
+                    <div class="navbar-right">
+                        <div class="notification-wrapper">
+                            <button class="icon-btn notification-btn" id="notificationBtn" type="button" aria-label="View notifications" aria-expanded="false" aria-haspopup="true" title="Notifications">
+                                <span class="icon">🔔</span>
+                                <span class="notification-badge">3</span>
+                            </button>
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="dropdown-header">
+                                    <h4>Notifications</h4>
+                                    <button class="close-btn" type="button">✕</button>
+                                </div>
+                                <div class="notification-list">
+                                    <div class="notification-item unread">
+                                        <span class="notification-icon">⚠️</span>
+                                        <div class="notification-content">
+                                            <p class="notification-title">Safety Alert</p>
+                                            <p class="notification-message">High crime area detected near your location</p>
+                                            <small class="notification-time">2 minutes ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="dropdown-footer" type="button">View All Notifications</button>
+                            </div>
+                        </div>
+                        <div class="profile-wrapper">
+                            <button class="profile-avatar" id="profileBtn" type="button" aria-label="Profile menu" aria-expanded="false" aria-haspopup="true" title="Profile Menu">
+                                <img src="https://via.placeholder.com/40/0B1F3A/FFFFFF?text=U" alt="User Avatar">
+                            </button>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="profile-header">
+                                    <img src="https://via.placeholder.com/60/0B1F3A/FFFFFF?text=User" alt="User Avatar">
+                                    <div class="profile-info">
+                                        <p class="profile-name">Sarah Anderson</p>
+                                        <p class="profile-email">sarah.anderson@email.com</p>
+                                    </div>
+                                </div>
+                                <div class="profile-menu">
+                                    <a href="profile.html" class="profile-menu-item"><span>👤</span> My Profile</a>
+                                    <a href="#" class="profile-menu-item"><span>⚙️</span> Settings</a>
+                                    <a href="#" class="profile-menu-item"><span>🔒</span> Privacy &amp; Security</a>
+                                </div>
+                                <div class="profile-footer">
+                                    <button class="logout-btn" type="button">Sign Out</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content content--map">
+                <section id="safe-route-content" class="safe-route-content">
+                    <div class="route-container">
+                        <!-- Left Sidebar - Route Controls -->
+                        <aside class="route-sidebar">
+                            <div class="location-inputs">
+                                <div class="input-group">
+                                    <label for="currentLocation">From</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">📍</span>
+                                        <input type="text" id="currentLocation" placeholder="Current location">
+                                    </div>
+                                </div>
+                                <button class="swap-btn" type="button" title="Swap locations">⇅</button>
+                                <div class="input-group">
+                                    <label for="destination">To</label>
+                                    <div class="input-wrapper">
+                                        <span class="input-icon">🎯</span>
+                                        <input type="text" id="destination" placeholder="Destination">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="route-toggle-section">
+                                <span class="section-label">Route Preference</span>
+                                <div class="toggle-group">
+                                    <button type="button" class="toggle-btn active" id="safestBtn" data-route="safest">
+                                        <span class="toggle-icon">🛡️</span>
+                                        Safest
+                                    </button>
+                                    <button type="button" class="toggle-btn" id="fastestBtn" data-route="fastest">
+                                        <span class="toggle-icon">⚡</span>
+                                        Fastest
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <span class="section-label">Time of Day</span>
+                                <div class="time-toggle-group">
+                                    <button type="button" class="time-toggle-btn active" id="dayBtn" data-time="day">
+                                        <span class="time-icon">☀️</span>
+                                        Day
+                                    </button>
+                                    <button type="button" class="time-toggle-btn" id="nightBtn" data-time="night">
+                                        <span class="time-icon">🌙</span>
+                                        Night
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="find-route-primary" id="findRouteMainBtn" aria-label="Find safe route">
+                                <span aria-hidden="true">🛣️</span> Find Safe Route
+                            </button>
+
+                            <div class="route-details" id="routeDetails" style="display: none;" role="region" aria-label="Route details">
+                                <div class="route-info-item">
+                                    <span class="info-icon">⏱️</span>
+                                    <div>
+                                        <p class="info-label">Est. Time</p>
+                                        <p class="info-value" id="estimatedTime">28 mins</p>
+                                    </div>
+                                </div>
+                                <div class="route-info-item">
+                                    <span class="info-icon">📏</span>
+                                    <div>
+                                        <p class="info-label">Distance</p>
+                                        <p class="info-value" id="distance">3.8 km</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Center - Map Area -->
+                        <div class="map-main-container">
+                            <div class="map-canvas" id="mapCanvas">
+                                <div class="heatmap-overlay" aria-hidden="true"></div>
+                                <div class="route-path-animated" id="routePath" aria-hidden="true"></div>
+                                <div class="map-placeholder map-placeholder--canvas" id="mapPlaceholder">
+                                    <span class="map-icon">🗺️</span>
+                                    <p>Interactive Map</p>
+                                    <small>Enter locations to find safe routes</small>
+                                </div>
+                                <div class="map-loading" id="mapLoading" aria-live="polite" aria-busy="false">
+                                    <div class="loading-spinner"></div>
+                                    <p>Finding safest route...</p>
+                                    <small>Analyzing crime data and lighting</small>
+                                </div>
+                                <div class="heatmap-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-color safe"></span>
+                                        Safe
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color moderate"></span>
+                                        Moderate
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color caution"></span>
+                                        Caution
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color danger"></span>
+                                        Danger
+                                    </div>
+                                </div>
+                                <div class="map-controls">
+                                    <button type="button" class="map-control-btn" id="zoomInBtn" title="Zoom in">+</button>
+                                    <button type="button" class="map-control-btn" id="zoomOutBtn" title="Zoom out">−</button>
+                                    <button type="button" class="map-control-btn" id="centerBtn" title="Center on location">⌖</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel - Safety Info -->
+                        <aside class="safety-panel">
+                            <div class="safety-score-card" role="region" aria-labelledby="safetyScoreTitle">
+                                <h3 id="safetyScoreTitle">Route Safety Score</h3>
+                                <div class="safety-score-display">
+                                    <div class="safety-score-circle safety-score-tooltip" id="safetyScoreCircle" tabindex="0" role="button" aria-label="Safety score 92%. Click for details">
+                                        <p class="score-value" id="safetyScoreValue">92%</p>
+                                    </div>
+                                    <p class="safety-label" id="safetyLabel">Excellent</p>
+                                </div>
+                                <div class="safety-score-tooltip-content" id="safetyTooltip" role="tooltip">
+                                    <strong>How we calculate:</strong> Lighting (30%), Pedestrian traffic (25%), Police presence (25%), Crime reports (20%)
+                                </div>
+                                <div class="safety-breakdown">
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">Lighting</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width:90%;background:linear-gradient(90deg,#059669,#047857)"></div>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">Pedestrian Traffic</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width:85%;background:linear-gradient(90deg,var(--color-primary),var(--color-primary-light))"></div>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">Police Presence</span>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width:95%;background:linear-gradient(90deg,#059669,#047857)"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="safety-tips-card">
+                                <h4>Safety Tips</h4>
+                                <ul class="tips-list">
+                                    <li>Share your route with trusted contacts</li>
+                                    <li>Stay in well-lit areas at night</li>
+                                    <li>Keep your phone charged</li>
+                                    <li>Trust your instincts</li>
+                                </ul>
+                            </div>
+                            <button type="button" class="share-route-btn" id="shareRouteBtn">
+                                <span>📤</span> Share Route
+                            </button>
+                        </aside>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING SOS BUTTON ==================== -->
+    <a href="sos.html" class="floating-sos-btn" id="sosBtn" aria-label="Emergency SOS - Tap for help" title="Emergency SOS">
+        <span class="sos-text">SOS</span>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

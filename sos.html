@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency SOS - Women Safety App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <aside class="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>SafeHub</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                    <li class="nav-item"><a href="map.html" class="nav-link"><span class="nav-icon">🗺️</span><span class="nav-text">Safe Route</span></a></li>
+                    <li class="nav-item active"><a href="sos.html" class="nav-link"><span class="nav-icon">🚨</span><span class="nav-text">SOS Alert</span></a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Community</span></a></li>
+                    <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Profile</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Settings</span></a>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <div class="main-wrapper">
+            <header class="navbar">
+                <div class="navbar-content">
+                    <div class="navbar-left">
+                        <h2 class="page-title">Emergency SOS</h2>
+                    </div>
+                    <div class="navbar-right">
+                        <div class="notification-wrapper">
+                            <button class="icon-btn notification-btn" id="notificationBtn" type="button" aria-label="View notifications" aria-expanded="false" aria-haspopup="true" title="Notifications">
+                                <span class="icon">🔔</span>
+                                <span class="notification-badge">3</span>
+                            </button>
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="dropdown-header">
+                                    <h4>Notifications</h4>
+                                    <button class="close-btn" type="button">✕</button>
+                                </div>
+                                <div class="notification-list">
+                                    <div class="notification-item unread">
+                                        <span class="notification-icon">⚠️</span>
+                                        <div class="notification-content">
+                                            <p class="notification-title">Safety Alert</p>
+                                            <p class="notification-message">High crime area detected near your location</p>
+                                            <small class="notification-time">2 minutes ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="dropdown-footer" type="button">View All Notifications</button>
+                            </div>
+                        </div>
+                        <div class="profile-wrapper">
+                            <button class="profile-avatar" id="profileBtn" type="button" aria-label="Profile menu" aria-expanded="false" aria-haspopup="true" title="Profile Menu">
+                                <img src="https://via.placeholder.com/40/0B1F3A/FFFFFF?text=U" alt="User Avatar">
+                            </button>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="profile-header">
+                                    <img src="https://via.placeholder.com/60/0B1F3A/FFFFFF?text=User" alt="User Avatar">
+                                    <div class="profile-info">
+                                        <p class="profile-name">Sarah Anderson</p>
+                                        <p class="profile-email">sarah.anderson@email.com</p>
+                                    </div>
+                                </div>
+                                <div class="profile-menu">
+                                    <a href="profile.html" class="profile-menu-item"><span>👤</span> My Profile</a>
+                                    <a href="#" class="profile-menu-item"><span>⚙️</span> Settings</a>
+                                    <a href="#" class="profile-menu-item"><span>🔒</span> Privacy & Security</a>
+                                </div>
+                                <div class="profile-footer">
+                                    <button class="logout-btn" type="button">Sign Out</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- SOS Page Content -->
+                <section id="sos-content" class="sos-content">
+                    <div class="sos-container">
+                        <div class="sos-header">
+                            <h1>Emergency Alert</h1>
+                            <p>Press and hold to activate emergency SOS</p>
+                        </div>
+                        
+                        <!-- Main SOS Button -->
+                        <div class="sos-button-wrapper">
+                            <button class="sos-emergency-btn sos-emergency-btn--pulse" id="sosMainBtn" type="button" aria-label="Press and hold for 3 seconds to activate emergency SOS">
+                                <span class="sos-btn-text">SOS</span>
+                                <div class="sos-btn-ripple"></div>
+                            </button>
+                            
+                            <!-- Progress Ring -->
+                            <div class="progress-ring-container">
+                                <svg class="progress-ring" width="280" height="280">
+                                    <circle
+                                        class="progress-ring-circle"
+                                        stroke="white"
+                                        stroke-width="4"
+                                        fill="transparent"
+                                        r="132"
+                                        cx="140"
+                                        cy="140"
+                                    />
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <!-- Status Area -->
+                        <div class="sos-status-area" role="status" aria-live="polite">
+                            <div class="location-sharing" id="locationSharing" style="display: none;" aria-label="Sending location to emergency contacts">
+                                <span class="status-icon" aria-hidden="true">📍</span>
+                                <p>Sending location...</p>
+                                <small>Sharing with police, ambulance &amp; emergency contacts</small>
+                            </div>
+                            
+                            <div class="confirmation-state confirmation-slide-in" id="confirmationState" style="display: none;">
+                                <div class="confirmation-message">
+                                    <span class="confirmation-icon">✓</span>
+                                    <h2>Help is on the way</h2>
+                                    <p id="sosArrivalTime">Emergency responders have been notified</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Emergency Contacts Being Notified -->
+                        <div class="sos-contacts-notified" id="sosContactsNotified" style="display: none;">
+                            <h3>Emergency Contacts Notified</h3>
+                            <div class="notified-contacts">
+                                <div class="contact-badge">
+                                    <span class="badge-icon">👮</span>
+                                    <span class="badge-text">Police</span>
+                                </div>
+                                <div class="contact-badge">
+                                    <span class="badge-icon">🏥</span>
+                                    <span class="badge-text">Ambulance</span>
+                                </div>
+                                <div class="contact-badge">
+                                    <span class="badge-icon">👤</span>
+                                    <span class="badge-text">Emergency Contact</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cancel Button -->
+                        <button class="sos-cancel-btn" id="sosCancelBtn" type="button" style="display: none;" aria-label="Cancel emergency alert">
+                            Cancel Alert
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- ==================== FLOATING SOS BUTTON ==================== -->
+    <a href="sos.html" class="floating-sos-btn" id="sosBtn" title="Emergency SOS">
+        <span class="sos-text">SOS</span>
+    </a>
+    
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>

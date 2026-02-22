@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile & Settings - Women Safety App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <aside class="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>SafeHub</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-icon">📊</span><span class="nav-text">Dashboard</span></a></li>
+                    <li class="nav-item"><a href="map.html" class="nav-link"><span class="nav-icon">🗺️</span><span class="nav-text">Safe Route</span></a></li>
+                    <li class="nav-item"><a href="sos.html" class="nav-link"><span class="nav-icon">🚨</span><span class="nav-text">SOS Alert</span></a></li>
+                    <li class="nav-item"><a href="community.html" class="nav-link"><span class="nav-icon">👥</span><span class="nav-text">Community</span></a></li>
+                    <li class="nav-item active"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span class="nav-text">Profile</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link"><span class="nav-icon">⚙️</span><span class="nav-text">Settings</span></a>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <div class="main-wrapper">
+            <header class="navbar">
+                <div class="navbar-content">
+                    <div class="navbar-left">
+                        <h2 class="page-title">Profile &amp; Settings</h2>
+                    </div>
+                    <div class="navbar-right">
+                        <div class="notification-wrapper">
+                            <button class="icon-btn notification-btn" id="notificationBtn" type="button" aria-label="View notifications" aria-expanded="false" aria-haspopup="true" title="Notifications">
+                                <span class="icon">🔔</span>
+                                <span class="notification-badge">3</span>
+                            </button>
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="dropdown-header">
+                                    <h4>Notifications</h4>
+                                    <button class="close-btn" type="button">✕</button>
+                                </div>
+                                <div class="notification-list">
+                                    <div class="notification-item unread">
+                                        <span class="notification-icon">⚠️</span>
+                                        <div class="notification-content">
+                                            <p class="notification-title">Safety Alert</p>
+                                            <p class="notification-message">High crime area detected near your location</p>
+                                            <small class="notification-time">2 minutes ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="dropdown-footer" type="button">View All Notifications</button>
+                            </div>
+                        </div>
+                        <div class="profile-wrapper">
+                            <button class="profile-avatar" id="profileBtn" type="button" aria-label="Profile menu" aria-expanded="false" aria-haspopup="true" title="Profile Menu">
+                                <img src="https://via.placeholder.com/40/0B1F3A/FFFFFF?text=U" alt="User Avatar">
+                            </button>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <div class="profile-header">
+                                    <img src="https://via.placeholder.com/60/0B1F3A/FFFFFF?text=User" alt="User Avatar">
+                                    <div class="profile-info">
+                                        <p class="profile-name">Sarah Anderson</p>
+                                        <p class="profile-email">sarah.anderson@email.com</p>
+                                    </div>
+                                </div>
+                                <div class="profile-menu">
+                                    <a href="profile.html" class="profile-menu-item"><span>👤</span> My Profile</a>
+                                    <a href="#" class="profile-menu-item"><span>⚙️</span> Settings</a>
+                                    <a href="#" class="profile-menu-item"><span>🔒</span> Privacy &amp; Security</a>
+                                </div>
+                                <div class="profile-footer">
+                                    <button class="logout-btn" type="button">Sign Out</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- Profile Page Content -->
+                <section id="profile-content" class="profile-content">
+                    <div class="profile-container">
+                        
+                        <!-- Profile Header -->
+                        <div class="profile-header">
+                            <div class="profile-avatar-large">
+                                <img src="https://via.placeholder.com/120/0B1F3A/FFFFFF?text=Sarah" alt="Sarah Anderson">
+                            </div>
+                            <div class="profile-header-info">
+                                <h1>Sarah Anderson</h1>
+                                <p>sarah.anderson@email.com</p>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <span class="stat-value">2,450</span>
+                                        <span class="stat-label">Safety Points</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value">156</span>
+                                        <span class="stat-label">Reports</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value">Level 8</span>
+                                        <span class="stat-label">Community</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Settings Sections -->
+                        <div class="settings-sections">
+                            
+                            <!-- Emergency Contacts Section -->
+                            <div class="settings-card">
+                                <div class="card-header">
+                                    <h2>🚨 Emergency Contacts</h2>
+                                    <button class="add-contact-btn" id="addContactBtn">+ Add Contact</button>
+                                </div>
+                                
+                                <div class="emergency-contacts-list">
+                                    <!-- Contact 1 -->
+                                    <div class="contact-item">
+                                        <div class="contact-details">
+                                            <p class="contact-name">Mom (Jennifer Anderson)</p>
+                                            <p class="contact-number">+1 (555) 123-4567</p>
+                                            <span class="contact-relation">Primary Contact</span>
+                                        </div>
+                                        <div class="contact-actions">
+                                            <button class="action-btn edit-btn" title="Edit">✎</button>
+                                            <button class="action-btn delete-btn" title="Delete">🗑️</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Contact 2 -->
+                                    <div class="contact-item">
+                                        <div class="contact-details">
+                                            <p class="contact-name">Dad (Robert Anderson)</p>
+                                            <p class="contact-number">+1 (555) 234-5678</p>
+                                            <span class="contact-relation">Secondary Contact</span>
+                                        </div>
+                                        <div class="contact-actions">
+                                            <button class="action-btn edit-btn" title="Edit">✎</button>
+                                            <button class="action-btn delete-btn" title="Delete">🗑️</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Contact 3 -->
+                                    <div class="contact-item">
+                                        <div class="contact-details">
+                                            <p class="contact-name">Best Friend (Emma Wilson)</p>
+                                            <p class="contact-number">+1 (555) 345-6789</p>
+                                            <span class="contact-relation">Trusted Friend</span>
+                                        </div>
+                                        <div class="contact-actions">
+                                            <button class="action-btn edit-btn" title="Edit">✎</button>
+                                            <button class="action-btn delete-btn" title="Delete">🗑️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Safety Settings Section -->
+                            <div class="settings-card">
+                                <div class="card-header">
+                                    <h2>📍 Safety Settings</h2>
+                                </div>
+                                
+                                <div class="settings-list">
+                                    <!-- Location Sharing Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Live Location Sharing</h3>
+                                            <p>Share your real-time location with emergency contacts during SOS</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="locationSharingToggle" data-setting="location-sharing">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Emergency Auto-Alert Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Auto Emergency Alert</h3>
+                                            <p>Automatically alert emergency contacts after SOS activation</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="autoAlertToggle" data-setting="auto-alert">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Check-in Reminders Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Check-in Reminders</h3>
+                                            <p>Get periodic reminders to check in with friends during travel</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch" id="checkinToggle" data-setting="checkin">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Privacy Settings Section -->
+                            <div class="settings-card">
+                                <div class="card-header">
+                                    <h2>🔒 Privacy Settings</h2>
+                                </div>
+                                
+                                <div class="settings-list">
+                                    <!-- Public Profile Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Public Profile</h3>
+                                            <p>Allow others to see your community contributions</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="publicProfileToggle" data-setting="public-profile">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Anonymous Reports Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Anonymous Reports</h3>
+                                            <p>Report incidents without revealing your identity</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="anonToggle" data-setting="anonymous">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Data Collection Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Allow Data Collection</h3>
+                                            <p>Help improve safety with anonymized usage data</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="dataToggle" data-setting="data-collection">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Notification Settings Section -->
+                            <div class="settings-card">
+                                <div class="card-header">
+                                    <h2>🔔 Notification Settings</h2>
+                                </div>
+                                
+                                <div class="settings-list">
+                                    <!-- Safety Alerts Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Safety Alerts</h3>
+                                            <p>Receive alerts about crimes and hazards in your area</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="safetyAlertsToggle" data-setting="safety-alerts">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Community Updates Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>Community Updates</h3>
+                                            <p>Get notified about new community reports and discussions</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="communityToggle" data-setting="community-updates">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- App Updates Toggle -->
+                                    <div class="setting-item">
+                                        <div class="setting-info">
+                                            <h3>App Updates</h3>
+                                            <p>Notifications about new features and improvements</p>
+                                        </div>
+                                        <div class="setting-control">
+                                            <button class="toggle-switch active" id="updatesToggle" data-setting="app-updates">
+                                                <span class="toggle-slider"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Account Settings Section -->
+                            <div class="settings-card">
+                                <div class="card-header">
+                                    <h2>⚙️ Account Settings</h2>
+                                </div>
+                                
+                                <div class="account-actions">
+                                    <button class="account-btn edit-profile-btn">
+                                        <span>✎</span> Edit Profile Information
+                                    </button>
+                                    <button class="account-btn change-password-btn">
+                                        <span>🔑</span> Change Password
+                                    </button>
+                                    <button class="account-btn delete-account-btn">
+                                        <span>🗑️</span> Delete Account
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- ==================== FLOATING SOS BUTTON ==================== -->
+    <a href="sos.html" class="floating-sos-btn" id="sosBtn" title="Emergency SOS">
+        <span class="sos-text">SOS</span>
+    </a>
+    
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>
